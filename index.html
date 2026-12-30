@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Ev Avı</title>
+<meta name="claude:search" content="Ev Avı, 2-4 kişinin tek telefonla oynadığı bir evde eşya bulma oyunudur (scavenger hunt). Telefon renk, baş harf ve doku görevleri verir; oyuncular evde uyan eşyayı arar, ilk bulan adına dokunur ve puan alır. Koyu petrol zeminde ev çizimi ve büyük renkli görev kartları vardır.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="2-4 kişilik, tek telefonla oynanan evde eşya bulma oyunu"><meta name="theme-color" content="#0b3848">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ev Avı"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500;font-display:swap;src:url(fonts/baloo-2-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Baloo 2";font-weight:500;font-display:swap;src:url(fonts/baloo-2-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+:root{--bg:#114b5f;--deep:#0b3848;--pale:#d7ebee;--ink:#10242c;--sun:#ffd21f;--red:#ff6b4a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:#fff;font:500 17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:620px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1,h2{margin:0;line-height:1.05;font-weight:800}h1{font-size:46px}h2{font-size:34px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 16px;background:var(--deep);font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--sun);color:var(--ink);font-size:22px;min-height:62px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.push{margin-top:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main>
+<style>
+.house{display:block;width:calc(100% + 32px);margin:calc(-16px - env(safe-area-inset-top)) -16px 0;padding-top:env(safe-area-inset-top);background:var(--deep)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px;font-weight:700}
+.opt button[aria-pressed=true]{background:#fff;color:var(--ink)}.opt button{padding:8px}
+.who{display:grid;gap:8px}.who div{display:flex;gap:8px}
+.who input{flex:1;min-height:48px;border:0;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink)}
+.dot{width:48px;height:48px;border-radius:14px;flex:none}
+.note{font-size:15px;color:var(--pale)}
+.score{display:grid;gap:10px}.score div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700;font-size:19px}
+.score span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score i{grid-column:1/-1;height:14px;border-radius:7px;background:var(--deep);overflow:hidden}.score b{display:block;height:100%;border-radius:7px}
+.count{margin:auto;font-size:min(60vw,300px);font-weight:800;line-height:1;color:var(--sun)}
+.time{display:flex;align-items:center;gap:12px;font-weight:800;font-size:34px;line-height:1}
+.time i{flex:1;height:16px;border-radius:8px;background:var(--deep);overflow:hidden}.time b{display:block;height:100%;background:var(--sun)}
+.time.low b{background:var(--red)}
+.tiles{flex:1;display:flex;flex-direction:column;gap:10px}
+.tile{flex:1;min-height:88px;border-radius:22px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pale);color:var(--ink)}
+.tile small{display:block;font-size:15px;font-weight:500}.tile strong{font-size:clamp(30px,9vw,46px);line-height:1.05;font-weight:800}
+.tile svg{width:88px;height:88px;flex:none}.tile em{font:800 92px/1 "Baloo 2",sans-serif}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl button{min-height:76px;font-size:21px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.pl button:nth-child(3):last-child{grid-column:1/-1}
+.big{background:#fff;color:var(--ink);border-radius:22px;padding:20px;display:grid;gap:12px}
+.big input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff}
+.warn{color:#a8230a;font-weight:700}
+.quiet{background:none;text-decoration:underline;text-underline-offset:4px}
+</style>
+<script>{
+const C={kırmızı:['#d92d27','#fff'],mavi:['#1f5fd6','#fff'],sarı:['#ffd21f','#10242c'],yeşil:['#1c7f45','#fff'],turuncu:['#ff8a1f','#10242c'],mor:['#7038b8','#fff'],pembe:['#ff9cc2','#10242c'],siyah:['#17151c','#fff'],beyaz:['#fff','#10242c'],gri:['#a3a5ac','#10242c'],kahverengi:['#7a4a2b','#fff']};
+const s='fill="none" stroke="#10242c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const T={
+yumuşak:`<path d="M24 66a16 16 0 0 1 2-32 22 22 0 0 1 41-3 18 18 0 0 1 7 35z" fill="#fff" stroke="#10242c" stroke-width="5"/>`,
+sert:`<path d="M48 12 82 30v36L48 84 14 66V30z" fill="#8fb9c2"/><path d="M48 12 82 30v36L48 84 14 66V30zM14 30l34 18 34-18M48 48v36" ${s}/>`,
+pürüzsüz:`<ellipse cx="48" cy="52" rx="37" ry="27" fill="#8fb9c2" stroke="#10242c" stroke-width="5"/><path d="M26 45q8-11 22-11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+pürüzlü:`<path d="M14 66l4-20 12-6 4-18 16 4 12-6 8 18 14 8-4 18 4 12-18 4H26z" fill="#8fb9c2"/><path d="M14 66l4-20 12-6 4-18 16 4 12-6 8 18 14 8-4 18 4 12-18 4H26zM38 44h.1M56 38h.1M34 62h.1M52 56h.1M68 60h.1" ${s}/>`,
+tüylü:`<circle cx="48" cy="48" r="24" fill="#8fb9c2"/><path d="${Array.from({length:18},(_,i)=>{const a=i*Math.PI/9,p=(r,b)=>(48+r*Math.cos(b)).toFixed(1)+' '+(48+r*Math.sin(b)).toFixed(1);return'M'+p(20,a)+'Q'+p(32,a)+' '+p(41,a+.2)}).join('')}" ${s}/>`,
+tırtıklı:`<path d="M10 40l9.5-14L29 40l9.5-14L48 40l9.5-14L67 40l9.5-14L86 40v32H10z" fill="#8fb9c2"/><path d="M10 40l9.5-14L29 40l9.5-14L48 40l9.5-14L67 40l9.5-14L86 40v32H10z" ${s}/>`,
+esnek:`<path d="M8 48h10l6-22 10 44 10-44 10 44 10-44 10 44 6-22h8" ${s}/>`};
+// ad | renkler | dokular : her görev bu listedeki gerçek bir eşyadan türetilir
+const I=`ayakkabı|siyah beyaz kahverengi|tırtıklı
+atkı|kırmızı gri mavi|yumuşak tüylü esnek
+anahtar|gri sarı|sert tırtıklı
+battaniye|mavi gri bej pembe|yumuşak tüylü
+bere|siyah gri kırmızı|yumuşak esnek
+bez|sarı mavi beyaz|yumuşak
+bulaşık süngeri|sarı yeşil|yumuşak pürüzlü esnek
+ceket|siyah mavi gri|yumuşak
+cetvel|sarı beyaz|sert pürüzsüz
+cüzdan|siyah kahverengi|pürüzsüz
+çorap|beyaz siyah gri pembe|yumuşak esnek
+çanta|siyah kahverengi|pürüzsüz
+çarşaf|beyaz mavi pembe|yumuşak pürüzsüz
+defter|mavi kırmızı siyah|sert pürüzsüz
+dergi|kırmızı beyaz|pürüzsüz esnek
+diş fırçası|mavi yeşil beyaz mor|sert
+diş macunu|beyaz mavi kırmızı|pürüzsüz
+eldiven|siyah kırmızı gri|yumuşak esnek
+elma|kırmızı yeşil|sert pürüzsüz
+eşofman|gri siyah mavi|yumuşak esnek
+fener|siyah kırmızı|sert tırtıklı
+fular|mor kırmızı yeşil|yumuşak pürüzsüz
+fotoğraf|beyaz siyah|pürüzsüz
+gazete|gri beyaz|esnek
+gömlek|beyaz mavi|yumuşak
+gözlük kutusu|siyah kahverengi|sert pürüzsüz
+havlu|beyaz mavi yeşil turuncu|yumuşak tüylü pürüzlü
+hırka|gri mor kahverengi|yumuşak tüylü
+havuç|turuncu|sert pürüzlü
+ıslak mendil paketi|beyaz mavi yeşil|pürüzsüz esnek
+ip|beyaz kahverengi|pürüzlü esnek
+iskambil kâğıdı|kırmızı mavi|pürüzsüz esnek
+kitap|kırmızı mavi beyaz|sert pürüzsüz
+kumanda|siyah gri|sert
+kaşık|gri kahverengi|sert pürüzsüz
+kalem|mavi siyah kırmızı sarı|sert pürüzsüz
+kazak|yeşil gri kırmızı|yumuşak tüylü
+kemer|siyah kahverengi|esnek pürüzsüz
+kulaklık|beyaz siyah|pürüzsüz
+limon|sarı|pürüzlü
+lastik toka|siyah pembe mor|esnek
+mandal|mavi pembe sarı yeşil|sert tırtıklı
+makarna paketi|sarı mavi kırmızı|sert
+mendil|beyaz|yumuşak
+muz|sarı|yumuşak pürüzsüz
+nevresim|beyaz mavi|yumuşak
+not kâğıdı|sarı pembe|pürüzsüz esnek
+oyuncak ayı|kahverengi beyaz|yumuşak tüylü
+oklava|kahverengi|sert pürüzsüz
+örtü|beyaz kırmızı|yumuşak
+önlük|siyah kırmızı|yumuşak
+pijama|pembe mavi mor|yumuşak
+portakal|turuncu|pürüzlü
+peçete|beyaz kırmızı|yumuşak
+patates|kahverengi|sert pürüzlü
+pil|siyah|sert pürüzsüz
+paspas|gri kahverengi|pürüzlü
+rulo havlu|beyaz|yumuşak pürüzlü
+ruj|kırmızı pembe siyah|pürüzsüz
+sabun|beyaz pembe yeşil|sert pürüzsüz
+saç fırçası|siyah pembe|tırtıklı
+sepet|kahverengi beyaz|sert pürüzlü
+soğan|mor kahverengi|sert
+şal|mor siyah pembe|yumuşak tüylü
+şapka|siyah mavi beyaz|yumuşak
+şemsiye|siyah kırmızı|sert
+şarj kablosu|beyaz siyah|esnek pürüzsüz
+şişe kapağı|mavi beyaz kırmızı|sert tırtıklı
+terlik|siyah gri pembe|yumuşak tüylü esnek
+tişört|beyaz siyah kırmızı turuncu|yumuşak esnek
+tarak|siyah kahverengi|sert tırtıklı
+tuvalet kâğıdı|beyaz|yumuşak
+uyku maskesi|siyah pembe|yumuşak esnek
+uzatma kablosu|beyaz|esnek
+üzüm|yeşil mor|yumuşak pürüzsüz
+valiz|siyah gri mavi|sert
+vitamin kutusu|beyaz turuncu|sert
+yastık|beyaz gri sarı|yumuşak
+yün yumağı|kırmızı mavi beyaz|yumuşak tüylü
+yelek|siyah gri|yumuşak
+zarf|beyaz sarı kahverengi|pürüzsüz
+zımba|siyah kırmızı gri|sert`.split('\n').map(l=>{const[n,c,d]=l.split('|');return{n,renk:c.split(' ').filter(x=>C[x]),harf:[n[0].toLocaleUpperCase('tr')],doku:d.split(' ')}});
+const PC=['#ffd21f','#ff9f80','#9fe0c0','#c9b6ff'],KEY='evavi1',$=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),up=t=>t[0].toLocaleUpperCase('tr')+t.slice(1),rnd=a=>a[Math.random()*a.length|0];
+let S={ph:'setup',n:2,names:['','','',''],goal:10,sec:60,mode:'getir',lvl:'karışık',kinds:['renk','harf','doku'],snd:true,pts:[0,0,0,0],round:0,used:[],recent:[],hist:[],task:null,left:0,by:0};
+let tick=0,end=0,ac=null;
+const nm=i=>S.names[i].trim()||(i+1)+'. oyuncu';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const beep=(f,d=.12)=>{if(!S.snd)return;try{ac??=new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const make=()=>{let t;for(let i=0;i<60;i++){
+ const r=Math.random(),want=S.lvl=='kolay'?1:S.lvl=='zor'?(r<.5?2:3):r<.4?1:r<.8?2:3,k=Math.min(want,S.kinds.length);
+ const it=rnd(I),ks=[...S.kinds].sort(()=>Math.random()-.5).slice(0,k),a={};
+ for(const x of['renk','harf','doku'])if(ks.includes(x))a[x]=rnd(it[x]);
+ t={a,k,ex:it.n,key:Object.values(a).join('+')};
+ if(!S.recent.includes(t.key)&&!S.used.includes(it.n))break}
+ S.recent=[...S.recent,t.key].slice(-12);return t};
+const tiles=()=>{const a=S.task.a;return'<div class="tiles">'+(a.renk?`<div class="tile" style="background:${C[a.renk][0]};color:${C[a.renk][1]}"><div><small>Renk</small><strong>${up(a.renk)}</strong></div></div>`:'')+(a.harf?`<div class="tile"><div><small>Baş harf</small><strong>${a.harf} ile başlayan</strong></div><em aria-hidden="true">${a.harf}</em></div>`:'')+(a.doku?`<div class="tile"><div><small>Doku</small><strong>${up(a.doku)}</strong></div><svg viewBox="0 0 96 96" aria-hidden="true">${T[a.doku]}</svg></div>`:'')+'</div>'};
+const score=()=>'<div class="score">'+S.names.slice(0,S.n).map((_,i)=>`<div><span>${esc(nm(i))}</span><span>${S.pts[i]}</span><i><b style="width:${Math.min(100,S.pts[i]/S.goal*100)}%;background:${PC[i]}"></b></i></div>`).join('')+'</div>';
+const opt=(l,k,o)=>`<fieldset class="opt"><legend>${l}</legend><div class="row">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${k=='kinds'?S.kinds.includes(v):String(S[k])==v}">${t}</button>`).join('')}</div></fieldset>`;
+const house=`<svg class="house" viewBox="0 0 400 236" role="img" aria-label="İçinde eşyalar olan bir evin kesiti"><rect width="400" height="236" fill="#0b3848"/><circle cx="348" cy="42" r="19" fill="#ffd21f"/><circle cx="340" cy="37" r="17" fill="#0b3848"/><path d="M0 210q60-30 120-12t140-4 140 6v36H0z" fill="#082a36"/><path d="M262 34h24v44h-24z" fill="#b8402a"/><path d="M34 100 200 14l166 86z" fill="#ff6b4a"/><path d="M200 14l166 86h-60z" fill="#d94f31"/><path d="M56 98h288v124H56z" fill="#fff"/><path d="M64 104h132v52H64z" fill="#ffe27a"/><path d="M204 104h132v52H204z" fill="#c9b6ff"/><path d="M64 164h132v52H64z" fill="#9fe0c0"/><path d="M204 164h132v52H204z" fill="#ffb8a3"/>
+<path d="M72 134h64v16H72z" fill="#1f5fd6"/><path d="M72 124h8v32h-8zM132 138h8v18h-8z" fill="#7a4a2b"/><rect x="82" y="126" width="22" height="11" rx="5" fill="#fff"/><path d="M164 156v-28" stroke="#10242c" stroke-width="3"/><path d="M152 128l5-16h14l5 16z" fill="#d92d27"/>
+<path d="M216 118h44v4h-44zM216 138h44v4h-44z" fill="#7a4a2b"/><path d="M219 106h6v12h-6zM234 107h7v11h-7z" fill="#d92d27"/><path d="M226 104h7v14h-7z" fill="#1c7f45"/><path d="M222 126h20v12h-20z" fill="#1f5fd6"/><circle cx="296" cy="130" r="10" fill="#7a4a2b"/><circle cx="288" cy="121" r="4.500" fill="#7a4a2b"/><circle cx="304" cy="121" r="4.500" fill="#7a4a2b"/><ellipse cx="296" cy="147" rx="13" ry="10" fill="#7a4a2b"/><ellipse cx="296" cy="148" rx="7" ry="6" fill="#d9a77e"/><circle cx="292" cy="129" r="1.500"/><circle cx="300" cy="129" r="1.500"/>
+<path d="M72 192h64v24H72z" fill="#7a4a2b"/><path d="M68 188h72v5H68z" fill="#10242c"/><circle cx="88" cy="182" r="6" fill="#ff8a1f"/><circle cx="100" cy="182" r="6" fill="#d92d27"/><path d="M116 174h14v14h-14z" fill="#fff"/><path d="M154 172h30v44h-30z" fill="#fff"/><path d="M154 188h30M178 178v6M178 193v8" stroke="#10242c" stroke-width="2"/>
+<path d="M216 198h54q0 16-14 16h-26q-14 0-14-16z" fill="#fff"/><path d="M286 172h36" stroke="#10242c" stroke-width="3"/><path d="M291 173h26v28h-26z" fill="#7038b8"/><path d="M291 193h26v3h-26z" fill="#ff9cc2"/>
+<circle cx="252" cy="183" r="30" fill="#fff" opacity=".28"/><circle cx="252" cy="183" r="30" fill="none" stroke="#ffd21f" stroke-width="8"/><path d="M274 205l28 28" stroke="#ffd21f" stroke-width="12" stroke-linecap="round"/></svg>`;
+const V={
+setup:()=>`${house}<h1>Ev Avı</h1><p>Telefon görevi verir, siz evde uyan eşyayı ararsınız. İlk bulan puanı alır.</p>
+${opt('Kaç kişisiniz?','n',[['2','2'],['3','3'],['4','4']])}
+<div class="who">${S.names.slice(0,S.n).map((v,i)=>`<div><span class="dot" style="background:${PC[i]}"></span><input id="name${i}" data-i="${i}" maxlength="14" autocomplete="off" aria-label="${i+1}. oyuncunun adı" placeholder="${i+1}. oyuncunun adı" value="${esc(v)}"></div>`).join('')}</div>
+<button class="go" data-a="start">Oyunu başlat</button>
+${opt('Nasıl oynanacak?','mode',[['getir','Eşyayı getir'],['göster','Yerini göster']])}
+${opt('Zorluk','lvl',[['kolay','Tek özellik'],['karışık','Karışık'],['zor','Zor karışım']])}
+${opt('Görevlerde neler olsun?','kinds',[['renk','Renk'],['harf','Baş harf'],['doku','Doku']])}
+${opt('Süre','sec',[['30','30 sn'],['60','60 sn'],['90','90 sn']])}
+${opt('Kaç puana ulaşan kazansın?','goal',[['5','5'],['10','10'],['15','15']])}
+${opt('Ses','snd',[['true','Açık'],['false','Kapalı']])}
+<p class="note">Kırılacak, sıcak, kesici ya da ağır eşyaları getirmeyin, yerini gösterin. Islak zeminde ve merdivende koşmayın.</p>`,
+ready:()=>`<h2>${S.round?'Sıradaki tur: '+(S.round+1):'İlk tur'}</h2>${score()}<p>Telefonu masaya koyun ve etrafında toplanın. ${S.mode=='getir'?'Uyan eşyayı telefona ilk getiren':'Uyan eşyayı bulup telefona ilk dönen'} kendi adına dokunur.</p>
+${S.used.length?`<p class="note">Kullanılan eşyalar: ${S.used.map(esc).join(', ')}</p>`:''}
+<div class="push"></div><button class="go" data-a="count">Görevi göster</button><div class="row">${S.hist.length?'<button class="quiet" data-a="undo">Son puanı geri al</button>':''}<button class="quiet" data-a="quit">Oyunu bitir</button></div>`,
+count:()=>'<div class="count" id="cd" role="timer">3</div>',
+hunt:()=>`<div class="time" id="tm"><span id="sec"></span><i><b id="bar"></b></i><span>+${S.task.k}</span></div>${tiles()}<p>${S.mode=='getir'?'Getirdin':'Buldun'} mi? Adına dokun.</p><div class="pl">${S.names.slice(0,S.n).map((_,i)=>`<button data-a="got" data-i="${i}" style="background:${PC[i]}">${esc(nm(i))}</button>`).join('')}</div><button class="quiet" data-a="pass">Kimse bulamıyor, pas geç</button>`,
+check:()=>`<h2>${esc(nm(S.by))} buldu!</h2>${tiles()}<div class="big"><p><b>Diğerleri karar versin:</b> eşya ${S.task.k>1?'bütün özelliklere':'göreve'} uyuyor mu?</p><label for="item">Eşyanın adı (isteğe bağlı)</label><input id="item" maxlength="30" autocomplete="off"><p class="warn" id="dup" role="status"></p></div><button class="go" data-a="yes">Uyuyor, +${S.task.k} puan</button><button data-a="no">Uymuyor, aramaya devam (${Math.ceil(S.left/1000)} sn)</button>`,
+over:()=>`<h2>Bu görevi kimse bulamadı</h2>${tiles()}<p>Uyabilecek bir eşya: <b>${esc(S.task.ex)}</b></p><button class="go" data-a="next">Devam et</button>`,
+win:()=>`<div class="push"></div><h1>${esc(nm(S.by))} kazandı!</h1><p>${S.round} turda ${S.pts[S.by]} puan topladı.</p>${score()}<div class="push"></div><button class="go" data-a="again">Bir daha oynayın</button><div class="row"><button class="quiet" data-a="undo">Son puanı geri al</button><button class="quiet" data-a="quit">Ayarlara dön</button></div>`};
+let lock=null;const awake=async on=>{try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock)await lock.release()}catch{}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake(S.ph!='setup')});
+const show=p=>{awake(p!='setup');clearInterval(tick);S.ph=p;$('#app').innerHTML=V[p]();scrollTo(0,0);save()};
+const draw=()=>{const l=Math.max(0,end-Date.now()),n=Math.ceil(l/1000),e=$('#sec');if(!e)return;if(e.textContent!=n){if(e.textContent&&n<=5&&n)beep(660,.08);e.textContent=n}$('#bar').style.width=l/S.sec/10+'%';$('#tm').className='time'+(n<=10?' low':'');if(!l){beep(180,.6);S.round++;show('over')}};
+const hunt=ms=>{show('hunt');end=Date.now()+ms;draw();tick=setInterval(draw,100)};
+const fresh=()=>{S.pts=[0,0,0,0];S.round=0;S.used=[];S.hist=[]};
+const A={
+set(b){const{k,v}=b.dataset;if(k=='kinds'){const h=S.kinds.includes(v);if(h&&S.kinds.length==1)return;S.kinds=h?S.kinds.filter(x=>x!=v):[...S.kinds,v]}else S[k]=k=='snd'?v=='true':/^\d+$/.test(v)?+v:v;const y=scrollY;show('setup');scrollTo(0,y);$(`[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})},
+start(){fresh();show('ready')},
+count(){S.task=make();show('count');let n=3;beep(440);tick=setInterval(()=>{if(--n){$('#cd').textContent=n;beep(440)}else{beep(880,.3);hunt(S.sec*1000)}},800)},
+got(b){S.left=Math.max(1000,end-Date.now());S.by=+b.dataset.i;beep(990,.2);show('check')},
+no(){hunt(S.left)},
+yes(){const w=$('#item').value.trim().toLocaleLowerCase('tr');if(w&&S.used.includes(w)){$('#dup').textContent='Bu eşya bu oyunda kullanıldı. Başka bir eşya gerekiyor.';return}
+ S.hist.push({by:S.by,k:S.task.k,w});if(w)S.used.push(w);S.pts[S.by]+=S.task.k;S.round++;
+ if(S.pts[S.by]>=S.goal){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*140));show('win')}else show('ready')},
+pass(){S.round++;show('over')},next(){show('ready')},
+undo(){const h=S.hist.pop();if(h){S.pts[h.by]-=h.k;if(h.w)S.used=S.used.filter(x=>x!=h.w)}show('ready')},
+again(){fresh();show('ready')},quit(){show('setup')}};
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+$('#app').addEventListener('input',e=>{if(e.target.dataset.i){S.names[e.target.dataset.i]=e.target.value;save()}else $('#dup')&&($('#dup').textContent='')});
+const boot=d=>{let o=d&&d.ph?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(o&&V[o.ph])S={...S,...o};show(['count','hunt'].includes(S.ph)?'ready':S.ph)};
+boot();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
